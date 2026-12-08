@@ -307,8 +307,14 @@ class HlsPlaylistParser {
             variableDefinitions: variableDefinitions)!;
         final Uri uri = Uri.parse(baseUri).resolve(referenceUri);
 
+        final String? variantName = _parseStringAttr(
+            source: line,
+            pattern: regexpName,
+            variableDefinitions: variableDefinitions);
+
         final Format format = Format.createVideoContainerFormat(
             id: variants.length.toString(),
+            label: variantName,
             containerMimeType: MimeTypes.applicationM3u8,
             codecs: codecs,
             bitrate: bitrate,

@@ -1240,6 +1240,7 @@ class BetterPlayerController {
           "frameRate": track.frameRate,
           "codecs": track.codecs,
           "mimeType": track.mimeType,
+          "name": track.displayName,
         }));
 
     videoPlayerController!
